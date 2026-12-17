@@ -13,7 +13,7 @@ concurrency:
 jobs:
   # Ordinary pushes: draft the notes and open or refresh the release PR
   draft-release-pr:
-    if: ${{ !contains(github.event.head_commit.message, 'chore(release): notes for') }}
+    if: "!contains(github.event.head_commit.message, 'chore(release): notes for')"
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -84,7 +84,7 @@ jobs:
 
   # The release PR was merged: publish
   release:
-    if: contains(github.event.head_commit.message, 'chore(release): notes for')
+    if: "contains(github.event.head_commit.message, 'chore(release): notes for')"
     runs-on: ubuntu-latest
     permissions:
       contents: write
